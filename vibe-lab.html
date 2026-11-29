@@ -148,15 +148,55 @@
     <h1 class="vl-title">Vibe <span class="g">Lab</span></h1>
     <p class="vl-sub">A collection of projects I built, improved, and shipped using AI-assisted development. Real tools solving real problems.</p>
     <div class="vl-stats">
-      <div class="vl-stat"><div class="vl-stat-val">13</div><div class="vl-stat-lbl">Projects</div></div>
+      <div class="vl-stat"><div class="vl-stat-val">14</div><div class="vl-stat-lbl">Projects</div></div>
       <div class="vl-stat"><div class="vl-stat-val">8</div><div class="vl-stat-lbl">Live</div></div>
-      <div class="vl-stat"><div class="vl-stat-val">5</div><div class="vl-stat-lbl">In Progress</div></div>
+      <div class="vl-stat"><div class="vl-stat-val">6</div><div class="vl-stat-lbl">In Progress</div></div>
     </div>
   </div>
 
   <!-- PROJECTS -->
   <div class="sec-label">Projects</div>
   <div class="projects-grid">
+
+    <!-- Automated Trading System Support -->
+    <div class="project-card rv">
+      <div class="pc-head">
+        <div class="pc-top">
+          <div class="pc-icon">📈</div>
+          <div class="pc-badges">
+            <span class="status-badge sb-progress"><span class="bd"></span>Ongoing</span>
+            <span class="status-badge sb-private"><span class="bd"></span>Private</span>
+          </div>
+        </div>
+        <div class="pc-name">Automated Trading System Support</div>
+        <div class="pc-tagline">Ongoing technical support for a private client's Python trading system, run through remote screen-share sessions with an AI coding assistant.</div>
+      </div>
+      <div class="pc-body">
+        <p class="pc-desc">Ongoing technical support for a private client's automated trading system built in Python. I work with the client in remote screen-share sessions, using an AI coding assistant to diagnose issues, trace behaviour back to the code, and plan each change before it is made.</p>
+        <div>
+          <div class="page-meta" style="margin-bottom:.5rem;">Built With</div>
+          <div class="pc-stack">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Claude Code</span>
+            <span class="tech-pill">Streamlit</span>
+            <span class="tech-pill">Remote Screen Sharing</span>
+          </div>
+        </div>
+        <div>
+          <div class="page-meta" style="margin-bottom:.5rem;">What I Did</div>
+          <div class="pc-stack">
+            <span class="tech-pill">Silent data failure traced to code</span>
+            <span class="tech-pill">New market data feed migration</span>
+            <span class="tech-pill">Step-by-step session plans</span>
+            <span class="tech-pill">Read-only AI prompts</span>
+            <span class="tech-pill">Paper-mode, read-only testing</span>
+          </div>
+        </div>
+      </div>
+      <div class="pc-footer">
+        <span class="pc-link-muted">🔒 Private · client work</span>
+      </div>
+    </div>
 
     <!-- Land Watch -->
     <div class="project-card rv">
@@ -710,6 +750,21 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
   });
+
+  // Match header heights of cards that share a row
+  const heads = [...document.querySelectorAll('.project-card .pc-head')];
+  const evenRows = () => {
+    heads.forEach(h => h.style.minHeight = '');
+    const rows = new Map();
+    heads.forEach(h => {
+      const top = h.closest('.project-card').offsetTop;
+      rows.set(top, Math.max(rows.get(top) || 0, h.offsetHeight));
+    });
+    heads.forEach(h => h.style.minHeight = rows.get(h.closest('.project-card').offsetTop) + 'px');
+  };
+  evenRows();
+  window.addEventListener('load', evenRows);
+  window.addEventListener('resize', evenRows);
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b1ae38358fe046e6863e306229b579c2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
